@@ -166,6 +166,34 @@
             background-color: #d1d1d6;
             color: #333;
         }
+        /* 折り畳み見出し */
+        details.fold > summary {
+            list-style: none;
+            cursor: pointer;
+        }
+        details.fold > summary::-webkit-details-marker { display: none; }
+        details.fold > summary h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0;
+        }
+        details.fold > summary h2::before {
+            content: "▶";
+            font-size: 0.6em;
+            color: var(--accent);
+        }
+        details.fold[open] > summary h2::before { content: "▼"; }
+        details.fold[open] > summary h2 { margin-bottom: 15px; }
+        details.fold > summary:hover h2 { color: var(--accent); }
+
+        /* 著作権表示 */
+        .copyright {
+            text-align: center;
+            color: #888;
+            font-size: 0.85em;
+            margin: 0;
+        }
     </style>
 </head>
     
@@ -197,8 +225,8 @@
             
         </div>
 
-        <div class="container">
-            <h2>学歴・職歴</h2>
+        <details class="container fold">
+            <summary><h2>学歴・職歴</h2></summary>
             <table class="bio-table">
                 <tr>
                     <th>2018年 4月</th>
@@ -240,10 +268,10 @@
                     <td> TBA </td>
                 </tr>
             </table>
-        </div>
+        </details>
 
-        <div class="container">
-            <h2>研究活動</h2>
+        <details class="container fold">
+            <summary><h2>研究活動</h2></summary>
             <table class="bio-table">
                 <tr>
                     <th>2025年 3月</th>
@@ -256,10 +284,10 @@
                         (修士論文)</td>
                 </tr>
             </table>
-        </div>
+        </details>
 
-        <div class="container">
-            <h2>自己紹介</h2>
+        <details class="container fold">
+            <summary><h2>自己紹介</h2></summary>
             ○軌跡<br>
             ・〜中学時代<br>
             北海道札幌市生まれ。父は北海道、母は愛知県の出身。小学校卒業まで札幌市に在住。<br>
@@ -292,7 +320,7 @@
             ・<br>
             ・<br>
             ・<br>
-        </div>
+        </details>
 
         <p style="text-align: right">
             (本ページは、パソコンで閲覧されることを想定して製作しています)<br>
@@ -306,6 +334,8 @@
                 写真(達)が入ります(予定)
             </div>    
         </div>
+
+        <p class="copyright">&copy; 2026 加藤 巧真 (Takuma Kato)</p>
 
     </div>
     
